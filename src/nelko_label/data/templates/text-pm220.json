@@ -1,0 +1,13 @@
+{
+  "description": "Plain bordered text, 50x30 (electronics/compartment labels); \\n for line breaks",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [400, 240],
+  "output": "{text}",
+  "outputDir": "text-pm220",
+  "fields": { "text": { "required": true } },
+  "elements": [
+    { "type": "rect", "rect": [16, 16, 368, 208], "stroke": 2 },
+    { "type": "text", "text": "{text}", "rect": [34, 26, 332, 188], "font": "bold", "size": 188, "metrics": "font" }
+  ]
+}

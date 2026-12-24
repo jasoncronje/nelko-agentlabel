@@ -1,0 +1,32 @@
+{
+  "description": "Tall 50x80 (portrait): optional black title banner, optional icon, big body text (\\n for line breaks), optional footer line",
+  "printer": "pm220",
+  "size": "50x80",
+  "canvas": [800, 1280],
+  "case": "upper",
+  "output": "{title}-{text}",
+  "outputDir": "text-pm220-50x80",
+  "fields": {
+    "text": { "required": true },
+    "title": {},
+    "icon": {},
+    "footer": {}
+  },
+  "elements": [
+    { "type": "rect", "rect": [30, 28, 740, 1224], "radius": 18, "stroke": 6 },
+
+    { "type": "rect", "if": "title", "rect": [48, 48, 704, 220], "radius": 8, "fill": "black" },
+    { "type": "text", "if": "title", "text": "{title}", "rect": [72, 68, 656, 180], "font": "condensed-black", "size": 150, "wrap": 2, "sizeMultiline": 90, "lineGap": 0.08, "color": "white" },
+
+    { "type": "image", "if": ["icon", "title"], "src": "{icon}", "rect": [250, 300, 300, 300] },
+    { "type": "image", "if": "icon", "unless": "title", "src": "{icon}", "rect": [225, 80, 350, 350] },
+
+    { "type": "text", "unless": ["title", "icon"], "text": "{text}", "rect": [72, 72, 656, 1056], "font": "condensed-black", "size": 260, "wrap": 5, "lineGap": 0.1 },
+    { "type": "text", "if": "title", "unless": "icon", "text": "{text}", "rect": [72, 300, 656, 840], "font": "condensed-black", "size": 220, "wrap": 5, "lineGap": 0.1 },
+    { "type": "text", "if": "icon", "unless": "title", "text": "{text}", "rect": [72, 470, 656, 670], "font": "condensed-black", "size": 200, "wrap": 4, "lineGap": 0.1 },
+    { "type": "text", "if": ["title", "icon"], "text": "{text}", "rect": [72, 630, 656, 510], "font": "condensed-black", "size": 180, "wrap": 4, "lineGap": 0.1 },
+
+    { "type": "line", "if": "footer", "from": [72, 1160], "to": [728, 1160], "width": 4 },
+    { "type": "text", "if": "footer", "text": "{footer}", "rect": [72, 1176, 656, 64], "font": "bold", "size": 56 }
+  ]
+}

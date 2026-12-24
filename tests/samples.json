@@ -1,0 +1,16 @@
+{
+  "text-p21": [{"text": "M3×6 SOCKET"}, {"text": "JUMP WIRE\\n0.1mm COPPER"}],
+  "text-pm220": [{"text": "Liquid\\nElectrical Tape"}],
+  "text-pm220-50x80": [{"text": "PM220\\nTALL LABEL", "title": "TEST 50×80", "icon": "printer", "footer": "2026-12-11"}, {"text": "SPARE PARTS"}],
+  "list-pm220-80x50": [{"title": "Solder Station", "items": "Heat insert press\\nPower supply\\nMicroscope\\nExtractor fan", "icon": "soldering-iron"}],
+  "arrows-p21": [{}, {"text": "LIFT", "icon": "arrow-up"}],
+  "icon-p21": [{"icon": "screwdriver", "text": "Precision Drivers"}],
+  "icon-pm220": [{"icon": "spray-bottle", "text": "Isopropyl Alcohol"}],
+  "bin-front-pm220": [{"title": "Batteries", "body": "AA\\nAAA\\n9V", "icon": "battery"}, {"title": "Cables", "body": "USB-C\\nHDMI"}],
+  "supplement-pm220": [{"product": "Vitamin D3", "brand": "Example Labs", "strength": "5000 IU", "dose": "1", "schedule": "morning", "barcode": "036000291452"}],
+  "supplement-cap-pm220": [{"product": "Vitamin D3", "schedule": "both"}],
+  "concert-keepsake-pm220": [{"artist": "The Example Band", "support": "Opened for Somebody", "venue": "Town Hall", "city": "Springfield", "date": "12 Dec 2026"}],
+  "filament-spool-p21": [{"material": "PETG", "color": "Clear", "brand": "Acme", "batch": "AB12CD3456"}],
+  "filament-spool-pm220": [{"material": "PLA", "color": "Light Gray", "brand": "Acme", "batch": "AB12CD3456", "nozzle": "210", "bed": "60"}],
+  "asset-tag-pm220": [{"asset": "AT-00042", "owner": "Example Co.", "contact": "help@example.com"}]
+}

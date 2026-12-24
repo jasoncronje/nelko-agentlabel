@@ -1,0 +1,13 @@
+{
+  "description": "Plain bordered text, 40x14 (e.g. M3×6 SOCKET); \\n for two lines",
+  "printer": "p21",
+  "size": "40x14",
+  "canvas": [284, 96],
+  "output": "{text}",
+  "outputDir": "text-p21",
+  "fields": { "text": { "required": true } },
+  "elements": [
+    { "type": "rect", "rect": [8, 8, 268, 80], "stroke": 2 },
+    { "type": "text", "text": "{text}", "rect": [21, 12, 242, 72], "font": "bold", "size": 72 }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Horizontal 80x50 on 50x80 stock (printed rotated): black title banner, list of items below (\\n between items), optional icon on the right",
+  "printer": "pm220",
+  "size": "50x80",
+  "canvas": [1280, 800],
+  "rotate": 90,
+  "case": "upper",
+  "output": "{title}",
+  "outputDir": "list-pm220-80x50",
+  "fields": {
+    "title": { "required": true },
+    "items": { "required": true },
+    "icon": {}
+  },
+  "elements": [
+    { "type": "rect", "rect": [28, 30, 1224, 740], "radius": 18, "stroke": 6 },
+    { "type": "rect", "rect": [48, 48, 1184, 200], "radius": 8, "fill": "black" },
+    { "type": "text", "text": "{title}", "rect": [80, 68, 1120, 160], "font": "condensed-black", "size": 150, "color": "white" },
+    { "type": "text", "unless": "icon", "text": "{items}", "rect": [80, 280, 1120, 460], "font": "condensed-black", "size": 110, "lineGap": 0.12 },
+    { "type": "text", "if": "icon", "text": "{items}", "rect": [80, 280, 790, 460], "font": "condensed-black", "size": 130, "align": "left", "lineGap": 0.12 },
+    { "type": "image", "if": "icon", "src": "{icon}", "rect": [910, 280, 320, 460] }
+  ]
+}

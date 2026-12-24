@@ -1,0 +1,33 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync
+      - run: uv run pytest -q
+      - name: The installed command works without a printer
+        run: |
+          uv run nelko-label doctor --offline
+          uv run nelko-label render text-p21 "text=M3×6 SOCKET" --json
+          uv run nelko-label render text-pm220 "text=CI" --json
+      - name: Bluetooth sockets in this Python
+        run: uv run python -c "import socket, sys; print(sys.platform, sys.version.split()[0], 'AF_BLUETOOTH', hasattr(socket, 'AF_BLUETOOTH'))"

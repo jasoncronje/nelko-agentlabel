@@ -1,0 +1,26 @@
+{
+  "description": "Asset tag, 50x30: owner banner, asset ID, QR code (the asset ID, or link if given), return contact",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [800, 480],
+  "output": "{asset}",
+  "outputDir": "asset-tags",
+  "fields": {
+    "asset": { "required": true, "description": "Asset ID, e.g. AT-00042" },
+    "owner": { "required": true, "description": "Shown in the banner and the footer" },
+    "link": { "description": "URL for the QR code instead of the asset ID" },
+    "contact": { "description": "Email or phone shown after IF FOUND" }
+  },
+  "elements": [
+    { "type": "rect", "rect": [28, 28, 744, 100], "fill": "black", "clip": { "rect": [28, 28, 744, 424], "radius": 14 } },
+    { "type": "rect", "rect": [28, 28, 744, 424], "radius": 14, "stroke": 5 },
+    { "type": "text", "text": "{owner}", "rect": [60, 44, 680, 68], "font": "condensed-black", "size": 76, "color": "white", "case": "upper", "kern": 2 },
+
+    { "type": "text", "text": "{asset}", "rect": [54, 146, 460, 212], "align": "left", "font": "condensed-black", "size": 160, "kern": 1 },
+    { "type": "qr", "value": ["{link}", "{asset}"], "rect": [540, 146, 212, 212], "grid": 2 },
+
+    { "type": "line", "from": [28, 374], "to": [772, 374], "width": 4 },
+    { "type": "text", "if": "contact", "text": ["PROPERTY OF {owner}", "IF FOUND: {contact}"], "separator": "\n", "case": "upper", "rect": [54, 384, 692, 58], "size": 32 },
+    { "type": "text", "unless": "contact", "text": "PROPERTY OF {owner}", "case": "upper", "rect": [54, 384, 692, 58], "size": 40 }
+  ]
+}

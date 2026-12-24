@@ -1,0 +1,18 @@
+{
+  "description": "Icon above large text, 50x30 (e.g. ISOPROPYL ALCOHOL). Icons: nelko-label icons",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [800, 480],
+  "case": "upper",
+  "output": "{text}",
+  "outputDir": "icon-labels",
+  "fields": {
+    "icon": { "required": true },
+    "text": { "required": true }
+  },
+  "elements": [
+    { "type": "rect", "rect": [28, 28, 744, 424], "radius": 14, "stroke": 5 },
+    { "type": "image", "src": "{icon}", "rect": [320, 56, 160, 146] },
+    { "type": "text", "text": "{text}", "rect": [56, 222, 688, 206], "font": "condensed-black", "size": 110, "wrap": 2, "lineGap": -0.05 }
+  ]
+}

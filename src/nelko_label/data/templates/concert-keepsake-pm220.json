@@ -1,0 +1,35 @@
+{
+  "description": "Concert keepsake ticket, 50x30: I WAS THERE / LIVE banner, artist, support, venue, city, date",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [800, 480],
+  "output": "{artist}-{date}",
+  "outputDir": "concert-keepsake",
+  "fields": {
+    "artist": { "required": true },
+    "support": {},
+    "venue": { "required": true },
+    "city": { "required": true },
+    "date": { "required": true }
+  },
+  "elements": [
+    { "type": "rect", "rect": [28, 28, 744, 424], "radius": 12, "stroke": 4 },
+    { "type": "rect", "rect": [46, 46, 708, 70], "fill": "black" },
+    { "type": "text", "text": "I WAS THERE", "rect": [68, 63, 400, 34], "align": "left", "valign": "baseline", "font": "bold", "size": 34, "color": "white" },
+    { "type": "text", "text": "LIVE", "rect": [642, 66, 100, 28], "align": "left", "valign": "baseline", "font": "bold", "size": 28, "color": "white" },
+
+    { "type": "text", "unless": "support", "text": "{artist}", "rect": [60, 125, 680, 72], "align": "left", "valign": "baseline", "font": "condensed-black", "size": 76, "case": "upper" },
+    { "type": "text", "unless": "support", "text": "{venue}", "rect": [62, 233, 680, 30], "align": "left", "valign": "baseline", "font": "bold", "size": 35 },
+    { "type": "text", "unless": "support", "text": "{city}", "rect": [62, 280, 680, 28], "align": "left", "valign": "baseline", "font": "medium", "size": 30 },
+
+    { "type": "text", "if": "support", "text": "{artist}", "rect": [60, 112, 680, 72], "align": "left", "valign": "baseline", "font": "condensed-black", "size": 76, "case": "upper" },
+    { "type": "text", "if": "support", "text": "{support}", "rect": [62, 209, 680, 30], "align": "left", "valign": "baseline", "font": "medium", "size": 30 },
+    { "type": "text", "if": "support", "text": "{venue}", "rect": [62, 253, 680, 30], "align": "left", "valign": "baseline", "font": "bold", "size": 35 },
+    { "type": "text", "if": "support", "text": "{city}", "rect": [62, 296, 680, 28], "align": "left", "valign": "baseline", "font": "medium", "size": 28 },
+
+    { "type": "line", "from": [46, 344], "to": [754, 344], "width": 3, "dash": [8, 8] },
+    { "type": "text", "text": "{date}", "rect": [62, 370, 560, 40], "align": "left", "valign": "baseline", "font": "bold", "size": 48, "case": "upper" },
+    { "type": "ellipse", "rect": [658, 361, 62, 62], "stroke": 4 },
+    { "type": "ellipse", "rect": [681, 384, 16, 16], "fill": "black" }
+  ]
+}

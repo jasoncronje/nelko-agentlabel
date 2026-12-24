@@ -1,0 +1,23 @@
+{
+  "description": "Supplement/medication cap, 50x50 circle: AM / PM / AM/PM on black, product name below",
+  "printer": "pm220",
+  "size": "50x50",
+  "canvas": [400, 400],
+  "case": "upper",
+  "output": "{product}",
+  "outputDir": "supplement-caps",
+  "fields": {
+    "product": { "required": true },
+    "schedule": { "required": true, "choices": ["morning", "night", "both"] }
+  },
+  "elements": [
+    { "type": "rect", "rect": [14, 16, 376, 188], "fill": "black", "clip": { "shape": "ellipse", "rect": [14, 16, 376, 376] } },
+    { "type": "ellipse", "rect": [14, 16, 376, 376], "stroke": 3 },
+
+    { "type": "text", "when": { "schedule": "morning" }, "text": "AM", "rect": [48, 34, 308, 157], "font": "condensed-black", "size": 200, "color": "white" },
+    { "type": "text", "when": { "schedule": "night" }, "text": "PM", "rect": [48, 34, 308, 157], "font": "condensed-black", "size": 200, "color": "white" },
+    { "type": "text", "when": { "schedule": "both" }, "text": "AM/PM", "rect": [48, 46, 308, 157], "font": "condensed-black", "size": 72, "color": "white" },
+
+    { "type": "text", "text": "{product}", "rect": [64, 214, 276, 144], "font": "bold", "size": 72, "wrap": 2, "sizeMultiline": 48, "rectMultiline": [64, 218, 276, 126], "lineGap": 0.12 }
+  ]
+}

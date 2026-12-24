@@ -1,0 +1,29 @@
+{
+  "description": "Filament spool, 40x14: material block, colour, brand/batch line",
+  "printer": "p21",
+  "size": "40x14",
+  "canvas": [284, 96],
+  "antialias": false,
+  "case": "upper",
+  "output": "{brand}-{material}-{color}",
+  "outputDir": "filament-spool",
+  "fields": {
+    "material": { "required": true },
+    "color": { "required": true },
+    "brand": {},
+    "batch": {},
+    "nozzle": {},
+    "bed": {}
+  },
+  "elements": [
+    { "type": "rect", "rect": [8, 8, 86, 80], "fill": "black", "clip": { "rect": [8, 8, 268, 80], "radius": 8 } },
+    { "type": "rect", "rect": [8, 8, 268, 80], "radius": 8, "stroke": 2 },
+    { "type": "text", "text": "{material}", "rect": [15, 26, 72, 44], "font": "condensed-black", "size": 48, "color": "white", "kern": 0.6 },
+
+    { "type": "text", "ifAny": ["brand", "batch", "nozzle", "bed"], "text": "{color}", "rect": [103, 17, 165, 34], "align": "left", "font": "condensed-black", "size": 40, "kern": 0.6 },
+    { "type": "line", "ifAny": ["brand", "batch", "nozzle", "bed"], "from": [103, 55], "to": [268, 55], "width": 1 },
+    { "type": "text", "ifAny": ["brand", "batch", "nozzle", "bed"], "text": ["{brand}", "{batch}", "{nozzle}°C", "{bed}°C"], "separator": " · ", "rect": [103, 62, 165, 16], "align": "left", "size": 18, "kern": 0.4 },
+
+    { "type": "text", "unless": ["brand", "batch", "nozzle", "bed"], "text": "{color}", "rect": [103, 24, 165, 48], "align": "left", "font": "condensed-black", "size": 48, "kern": 0.6 }
+  ]
+}

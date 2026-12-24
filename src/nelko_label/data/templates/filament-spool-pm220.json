@@ -1,0 +1,41 @@
+{
+  "description": "Filament spool, 50x30: material + brand banner, colour, specs, batch",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [800, 480],
+  "case": "upper",
+  "output": "{brand}-{material}-{color}",
+  "outputDir": "filament-spool",
+  "fields": {
+    "material": { "required": true },
+    "color": { "required": true },
+    "brand": {},
+    "batch": {},
+    "nozzle": {},
+    "bed": {},
+    "dry": {}
+  },
+  "elements": [
+    { "type": "rect", "rect": [28, 28, 744, 424], "radius": 14, "stroke": 5 },
+    { "type": "rect", "rect": [44, 44, 712, 128], "radius": 6, "fill": "black" },
+
+    { "type": "text", "if": "brand", "text": "{material}", "rect": [70, 62, 380, 92], "align": "left", "font": "condensed-black", "size": 110, "color": "white", "kern": 1 },
+    { "type": "text", "if": "brand", "text": "{brand}", "rect": [430, 85, 300, 46], "align": "right", "font": "condensed-black", "size": 52, "color": "white", "kern": 2 },
+    { "type": "text", "unless": "brand", "text": "{material}", "rect": [70, 62, 660, 92], "font": "condensed-black", "size": 110, "color": "white", "kern": 1 },
+
+    { "type": "text", "if": "batch", "ifAny": ["nozzle", "bed", "dry"], "text": "{color}", "rect": [59, 190, 682, 120], "font": "condensed-black", "size": 150, "kern": 2 },
+    { "type": "line", "if": "batch", "ifAny": ["nozzle", "bed", "dry"], "from": [56, 328], "to": [744, 328], "width": 3 },
+    { "type": "text", "if": "batch", "ifAny": ["nozzle", "bed", "dry"], "text": ["NOZZLE {nozzle}°C", "BED {bed}°C", "DRY {dry}"], "separator": "  ·  ", "rect": [56, 344, 688, 34], "size": 48, "kern": 1.5 },
+    { "type": "text", "if": "batch", "ifAny": ["nozzle", "bed", "dry"], "text": "BATCH  {batch}", "rect": [56, 394, 688, 34], "size": 48, "kern": 1.5 },
+
+    { "type": "text", "if": "batch", "unless": ["nozzle", "bed", "dry"], "text": "{color}", "rect": [59, 190, 682, 160], "font": "condensed-black", "size": 150, "kern": 2 },
+    { "type": "line", "if": "batch", "unless": ["nozzle", "bed", "dry"], "from": [56, 368], "to": [744, 368], "width": 3 },
+    { "type": "text", "if": "batch", "unless": ["nozzle", "bed", "dry"], "text": "BATCH  {batch}", "rect": [56, 384, 688, 44], "size": 62, "kern": 1.5 },
+
+    { "type": "text", "ifAny": ["nozzle", "bed", "dry"], "unless": "batch", "text": "{color}", "rect": [59, 190, 682, 170], "font": "condensed-black", "size": 150, "kern": 2 },
+    { "type": "line", "ifAny": ["nozzle", "bed", "dry"], "unless": "batch", "from": [56, 378], "to": [744, 378], "width": 3 },
+    { "type": "text", "ifAny": ["nozzle", "bed", "dry"], "unless": "batch", "text": ["NOZZLE {nozzle}°C", "BED {bed}°C", "DRY {dry}"], "separator": "  ·  ", "rect": [56, 394, 688, 34], "size": 48, "kern": 1.5 },
+
+    { "type": "text", "unless": ["batch", "nozzle", "bed", "dry"], "text": "{color}", "rect": [59, 190, 682, 228], "font": "condensed-black", "size": 150, "kern": 2 }
+  ]
+}

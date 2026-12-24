@@ -1,0 +1,19 @@
+{
+  "description": "Icon | text, 40x14 (tool labels). Icons: nelko-label icons",
+  "printer": "p21",
+  "size": "40x14",
+  "canvas": [284, 96],
+  "antialias": false,
+  "output": "{text}",
+  "outputDir": "icon-p21",
+  "fields": {
+    "icon": { "required": true },
+    "text": { "required": true }
+  },
+  "elements": [
+    { "type": "rect", "rect": [8, 8, 268, 80], "radius": 7, "stroke": 2 },
+    { "type": "image", "src": "{icon}", "rect": [18, 20, 42, 56] },
+    { "type": "line", "from": [68, 23], "to": [68, 73], "width": 1 },
+    { "type": "text", "text": "{text}", "rect": [78, 20, 188, 57], "font": "bold", "size": 38, "wrap": 2, "sizeMultiline": 30, "lineGap": 0.05 }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "description": "Bin front, 50x30: black title banner, contents lines below (\\n between lines), optional icon",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [800, 480],
+  "case": "upper",
+  "output": "{title}",
+  "outputDir": "bin-fronts",
+  "fields": {
+    "title": { "required": true },
+    "body": {},
+    "icon": {}
+  },
+  "elements": [
+    { "type": "rect", "rect": [28, 28, 744, 424], "radius": 14, "stroke": 5 },
+    { "type": "rect", "rect": [44, 44, 712, 173], "fill": "black" },
+    { "type": "text", "text": "{title}", "rect": [62, 60, 676, 141], "font": "condensed-black", "size": 80, "wrap": 2, "sizeMultiline": 74, "lineGap": 0.1, "color": "white" },
+
+    { "type": "text", "if": "body", "unless": "icon", "text": "{body}", "rect": [62, 240, 676, 186], "font": "condensed-black", "size": 80, "wrap": 3, "lineGap": 0.12 },
+    { "type": "image", "if": "icon", "unless": "body", "src": "{icon}", "rect": [300, 245, 200, 176] },
+    { "type": "image", "if": ["icon", "body"], "src": "{icon}", "rect": [66, 250, 150, 160] },
+    { "type": "text", "if": ["icon", "body"], "text": "{body}", "rect": [240, 240, 498, 186], "font": "condensed-black", "size": 80, "wrap": 3, "lineGap": 0.12 }
+  ]
+}

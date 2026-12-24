@@ -1,0 +1,37 @@
+{
+  "description": "Supplement/medication bottle, 50x30: brand, product, strength, AM/PM + quantity, UPC/EAN barcode",
+  "printer": "pm220",
+  "size": "50x30",
+  "canvas": [400, 240],
+  "case": "upper",
+  "output": "{product}",
+  "outputDir": "supplements",
+  "fields": {
+    "product": { "required": true },
+    "brand": { "required": true },
+    "strength": {},
+    "dose": { "required": true },
+    "schedule": { "required": true, "choices": ["morning", "night", "both"] },
+    "barcode": { "required": true, "pattern": "\\d{12,13}", "patternHelp": "a 12-digit UPC-A or 13-digit EAN-13" }
+  },
+  "elements": [
+    { "type": "text", "text": "{brand}", "rect": [18, 20, 264, 18], "align": "left", "font": "bold", "size": 13, "metrics": "font" },
+    { "type": "text", "text": "{product}", "rect": [18, 44, 238, 80], "align": "left", "font": "bold", "size": 60, "wrap": 2, "metrics": "font" },
+    { "type": "text", "text": "{strength}", "rect": [18, 136, 264, 18], "align": "left", "font": "regular", "size": 13, "metrics": "font" },
+
+    { "type": "line", "from": [288, 16], "to": [288, 158], "width": 2 },
+    { "type": "line", "from": [294, 89], "to": [382, 89], "width": 2 },
+    { "type": "line", "from": [18, 165], "to": [382, 165], "width": 2 },
+
+    { "type": "text", "when": { "schedule": "morning" }, "text": "AM", "rect": [294, 24, 88, 58], "font": "bold", "size": 40, "metrics": "font" },
+    { "type": "text", "when": { "schedule": "night" }, "text": "PM", "rect": [294, 24, 88, 58], "font": "bold", "size": 40, "metrics": "font" },
+    { "type": "text", "when": { "schedule": "both" }, "text": "AM", "rect": [294, 22, 88, 34], "font": "bold", "size": 27, "metrics": "font" },
+    { "type": "text", "when": { "schedule": "both" }, "text": "PM", "rect": [294, 53, 88, 34], "font": "bold", "size": 27, "metrics": "font" },
+
+    { "type": "text", "text": "QTY", "rect": [294, 93, 88, 14], "font": "bold", "size": 10, "metrics": "font" },
+    { "type": "text", "text": "{dose}", "rect": [294, 107, 88, 49], "font": "bold", "size": 49, "metrics": "font" },
+
+    { "type": "barcode", "value": "{barcode}", "rect": [105, 177, 190, 43], "module": 2 },
+    { "type": "text", "text": "{barcode}", "rect": [105, 223, 190, 12], "font": "regular", "size": 10, "metrics": "font" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Arrow | text | arrow, 40x14 (direction signs, e.g. TEAR). icon=arrow-up or arrow-right (default)",
+  "printer": "p21",
+  "size": "40x14",
+  "canvas": [284, 96],
+  "antialias": false,
+  "case": "upper",
+  "output": "arrows-{text}",
+  "outputDir": "arrows-p21",
+  "fields": {
+    "text": { "default": "TEAR" },
+    "icon": { "default": "arrow-right" }
+  },
+  "elements": [
+    { "type": "rect", "rect": [8, 8, 268, 80], "radius": 7, "stroke": 2 },
+    { "type": "image", "src": "{icon}", "rect": [16, 18, 60, 60] },
+    { "type": "text", "text": "{text}", "rect": [82, 20, 120, 56], "font": "condensed-black", "size": 56 },
+    { "type": "image", "src": "{icon}", "rect": [208, 18, 60, 60] }
+  ]
+}
