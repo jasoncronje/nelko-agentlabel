@@ -1,6 +1,6 @@
 """Where templates, icons, fonts and output live.
 
-A *workspace* is the folder the tool is run in (or --dir / NELKO_LABEL_DIR). Its `templates/`
+A *workspace* is the folder the tool is run in (or --dir / NELKO_AGENTLABEL_DIR). Its `templates/`
 folder is searched first, then the per-user folder, then the templates built into the package.
 Rendered labels go to `<workspace>/output/`.
 """
@@ -10,18 +10,18 @@ import os
 import sys
 from pathlib import Path
 
-APP = "nelko-label"
+APP = "nelko-agentlabel"
 DATA = Path(__file__).resolve().parent / "data"
 
 
 def workspace(explicit: str | None = None) -> Path:
-    return Path(explicit or os.environ.get("NELKO_LABEL_DIR") or os.getcwd()).expanduser().resolve()
+    return Path(explicit or os.environ.get("NELKO_AGENTLABEL_DIR") or os.getcwd()).expanduser().resolve()
 
 
 def user_dir() -> Path:
     """Per-user folder: templates for every workspace, the job lock, the job journal, the saved PM220."""
-    if os.environ.get("NELKO_LABEL_HOME"):
-        return Path(os.environ["NELKO_LABEL_HOME"]).expanduser().resolve()
+    if os.environ.get("NELKO_AGENTLABEL_HOME"):
+        return Path(os.environ["NELKO_AGENTLABEL_HOME"]).expanduser().resolve()
     if sys.platform == "darwin":
         return Path.home() / "Library" / "Application Support" / APP
     if sys.platform == "win32":

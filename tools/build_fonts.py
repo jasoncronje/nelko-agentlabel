@@ -27,7 +27,7 @@ INSTANCES = {
     "condensed-black": (74, 875, 260),
 }
 CHARS = [chr(c) for c in range(0x20, 0x7F)] + [chr(c) for c in range(0xA0, 0x100)] + list("–—‘’“”•…€™×·°")
-OUT = Path(__file__).resolve().parent.parent / "src" / "nelko_label" / "data" / "fonts"
+OUT = Path(__file__).resolve().parent.parent / "src" / "nelko_agentlabel" / "data" / "fonts"
 
 
 def kerning_pairs(data: bytes, font: TTFont) -> dict:

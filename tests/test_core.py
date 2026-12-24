@@ -4,13 +4,13 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from nelko_label import barcode, raster
-from nelko_label.cli import main
-from nelko_label.errors import LabelError
-from nelko_label.fonts import make_line, resolve
-from nelko_label.labels import build
-from nelko_label.render import layouts
-from nelko_label.template import Template, available, fill, find, prepare, problems, scaled, slug, visible
+from nelko_agentlabel import barcode, raster
+from nelko_agentlabel.cli import main
+from nelko_agentlabel.errors import LabelError
+from nelko_agentlabel.fonts import make_line, resolve
+from nelko_agentlabel.labels import build
+from nelko_agentlabel.render import layouts
+from nelko_agentlabel.template import Template, available, fill, find, prepare, problems, scaled, slug, visible
 
 SAMPLES = json.loads((Path(__file__).parent / "samples.json").read_text(encoding="utf-8"))
 
@@ -168,7 +168,7 @@ def test_scaled_layout():
 def test_copies_and_data_file(tmp_path):
     data = tmp_path / "labels.json"
     data.write_text(json.dumps({"labels": [{"text": "ONE", "copies": 2, "extra": "ignored"}, {"text": "TWO"}]}), encoding="utf-8")
-    from nelko_label.labels import read_records
+    from nelko_agentlabel.labels import read_records
     records = read_records(str(data), {}, 1)
     job = build(find("text-p21", tmp_path), records, tmp_path, loose_keys=True)
     assert [label.name for label in job.labels] == ["one", "two"]
@@ -254,7 +254,7 @@ def test_cli_lists(tmp_path, capsys):
     code, out = run(capsys, "icons", "--dir", str(tmp_path))
     assert "hammer" in {icon["name"] for icon in out["icons"]}
     code, out = run(capsys, "guide")
-    assert "nelko-label render" in out["guide"]
+    assert "nelko-agentlabel render" in out["guide"]
 
 
 def test_thin_rules_survive_on_a_stretched_layout(tmp_path):
@@ -267,7 +267,7 @@ def test_thin_rules_survive_on_a_stretched_layout(tmp_path):
 
 
 def test_global_options_work_before_the_command(tmp_path, capsys):
-    from nelko_label import cli
+    from nelko_agentlabel import cli
 
     code = cli.main(["--json", "--dir", str(tmp_path), "render", "text-p21", "text=HELLO"])
     out = json.loads(capsys.readouterr().out)

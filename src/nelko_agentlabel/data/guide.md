@@ -1,4 +1,4 @@
-# nelko-label: guide for agents
+# nelko-agentlabel: guide for agents
 
 Renders and prints labels on two Nelko thermal printers:
 
@@ -10,7 +10,7 @@ Everything works on macOS, Windows and Linux. The PM220 prints over Bluetooth LE
 ## Rules
 
 1. **Add `--json` to every command.** You get one JSON object on stdout. `ok` is true or false.
-2. **Every label comes from a template.** Pick one with `nelko-label templates --json`. Never draw a label another way.
+2. **Every label comes from a template.** Pick one with `nelko-agentlabel templates --json`. Never draw a label another way.
 3. **Keep the user's exact wording and casing** unless the template says it uppercases.
 4. **Read `warnings` on every label you render.** Fix the label before going further if you see
    `text_overflow`, `ink_cropped`, `missing_glyph` or `blank_label`.
@@ -27,25 +27,25 @@ Everything works on macOS, Windows and Linux. The PM220 prints over Bluetooth LE
 ## Commands
 
 ```bash
-nelko-label templates --json                 # every template, its printer, size and fields
-nelko-label show TEMPLATE --json             # one template: fields with help, plus its JSON
-nelko-label icons --json                     # icon names for `icon=` fields
-nelko-label render TEMPLATE field=value ... --json   # artwork and preview only
-nelko-label print TEMPLATE field=value ... --json    # render, then send to the printer
-nelko-label reprint output/GROUP/LABEL --json        # send saved artwork again, unchanged
-nelko-label status p21 --json                        # is the printer ready? (does not print)
-nelko-label doctor --json                            # check the install, Bluetooth and both printers
-nelko-label jobs --last --json                       # what the last print job sent, label by label
-nelko-label validate TEMPLATE --json         # check a template you wrote
-nelko-label new NAME --from TEMPLATE --json  # copy a template into ./templates/ to edit
+nelko-agentlabel templates --json                 # every template, its printer, size and fields
+nelko-agentlabel show TEMPLATE --json             # one template: fields with help, plus its JSON
+nelko-agentlabel icons --json                     # icon names for `icon=` fields
+nelko-agentlabel render TEMPLATE field=value ... --json   # artwork and preview only
+nelko-agentlabel print TEMPLATE field=value ... --json    # render, then send to the printer
+nelko-agentlabel reprint output/GROUP/LABEL --json        # send saved artwork again, unchanged
+nelko-agentlabel status p21 --json                        # is the printer ready? (does not print)
+nelko-agentlabel doctor --json                            # check the install, Bluetooth and both printers
+nelko-agentlabel jobs --last --json                       # what the last print job sent, label by label
+nelko-agentlabel validate TEMPLATE --json         # check a template you wrote
+nelko-agentlabel new NAME --from TEMPLATE --json  # copy a template into ./templates/ to edit
 ```
 
 ### Rendering
 
 ```bash
-nelko-label render text-p21 "text=M3×6 SOCKET" --json
-nelko-label render filament-spool-pm220 material=PLA color="Light Gray" brand=Acme --copies 2 --json
-nelko-label render supplement-pm220 --data labels.json --json
+nelko-agentlabel render text-p21 "text=M3×6 SOCKET" --json
+nelko-agentlabel render filament-spool-pm220 material=PLA color="Light Gray" brand=Acme --copies 2 --json
+nelko-agentlabel render supplement-pm220 --data labels.json --json
 ```
 
 - **Line breaks:** `\n` inside a value.
@@ -93,9 +93,9 @@ Files go to `output/<group>/<label>/` in the current folder: `<printer>-art.png`
 ## Printing
 
 ```bash
-nelko-label print text-p21 "text=M3×6 SOCKET" --json
-nelko-label print supplement-pm220 --data labels.json --json     # one batch, one Bluetooth connection
-nelko-label reprint output/text-p21/m3-6-socket --copies 2 --json
+nelko-agentlabel print text-p21 "text=M3×6 SOCKET" --json
+nelko-agentlabel print supplement-pm220 --data labels.json --json     # one batch, one Bluetooth connection
+nelko-agentlabel reprint output/text-p21/m3-6-socket --copies 2 --json
 ```
 
 `print` takes everything `render` takes. It renders, saves the files, then sends.
@@ -105,7 +105,7 @@ nelko-label reprint output/text-p21/m3-6-socket --copies 2 --json
 - **Reprints:** use `reprint` with the label's folder under `output/`. It sends the saved artwork as it is,
   so wording, layout, printer and size stay the same.
 - **Which printer** comes from the template. `--device ADDRESS` picks one when several are in range
-  (`nelko-label discover p21` or `discover pm220` lists addresses).
+  (`nelko-agentlabel discover p21` or `discover pm220` lists addresses).
 - **P21 roll size:** the printer reads the size off the roll. If it differs from the label you get
   `roll_mismatch`, and the hint names the `--size` to use.
 - **Darkness:** labels print at the darkest setting. `--density N` (1 to 15) lowers it for `print` and
@@ -116,7 +116,7 @@ A successful print returns `job`:
 
 | key | meaning |
 |---|---|
-| `id` | job id, also shown by `nelko-label jobs` |
+| `id` | job id, also shown by `nelko-agentlabel jobs` |
 | `state` | `transmitted`, or `failed` |
 | `labels[]` | `{id, state}` in print order |
 | `warnings[]` | e.g. `roll_unreadable`: the P21 roll has no size tag, so the size was not checked |
@@ -135,7 +135,7 @@ To resend the rest, make a `--data` file with only the labels that did not come 
 
 ### Printer problems
 
-Run `nelko-label doctor --json` first. It checks the install, Bluetooth and both printers without printing,
+Run `nelko-agentlabel doctor --json` first. It checks the install, Bluetooth and both printers without printing,
 and each failed check has a `hint`.
 
 | code | usual cause |
@@ -145,18 +145,18 @@ and each failed check has a `hint`.
 | `device_needed` | the P21 cannot be looked up on this system; pass `--device ADDRESS` |
 | `bluetooth_unavailable` | Bluetooth is off; on Linux the BlueZ service may not be running |
 | `printer_not_ready` | cover open, no labels, or low battery |
-| `job_active` | another print is running; wait, then check `nelko-label jobs --last` |
+| `job_active` | another print is running; wait, then check `nelko-agentlabel jobs --last` |
 | `bluetooth_denied` | macOS: allow the terminal app under Privacy & Security > Bluetooth |
 
-`nelko-label selftest` prints the P21's built-in test label. Only run it when the user asks.
+`nelko-agentlabel selftest` prints the P21's built-in test label. Only run it when the user asks.
 
 ## No suitable template
 
-1. `nelko-label new my-label --from CLOSEST --json` copies the closest template to `./templates/my-label.json`.
-2. Edit the copy. `nelko-label show TEMPLATE --json` prints any template to learn from. The format is short:
+1. `nelko-agentlabel new my-label --from CLOSEST --json` copies the closest template to `./templates/my-label.json`.
+2. Edit the copy. `nelko-agentlabel show TEMPLATE --json` prints any template to learn from. The format is short:
    a canvas in pixels, `fields`, and a list of `elements` (`rect`, `ellipse`, `line`, `text`, `barcode`, `qr`,
    `image`) drawn in order, with rects as `[x, y, width, height]` from the top-left.
-3. `nelko-label validate my-label --json` lists every mistake with its JSON path.
+3. `nelko-agentlabel validate my-label --json` lists every mistake with its JSON path.
 4. Render it, read the warnings and look at the preview.
 
 Templates in `./templates/` are found by name and hide built-in ones with the same name. Icons are

@@ -1,11 +1,11 @@
 [project]
-name = "nelko-label"
+name = "nelko-agentlabel"
 version = "0.1.0"
 description = "Print labels on Nelko P21 and PM220 label printers from macOS, Windows and Linux. Built for use by AI agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "src/nelko_label/data/fonts/OFL.txt"]
+license-files = ["LICENSE", "src/nelko_agentlabel/data/fonts/OFL.txt"]
 keywords = ["label printer", "nelko", "p21", "pm220", "thermal printer", "bluetooth", "tspl", "ai agents"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [project.scripts]
-nelko-label = "nelko_label.cli:main"
+nelko-agentlabel = "nelko_agentlabel.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "fonttools>=4.50", "uharfbuzz>=0.39"]
@@ -35,7 +35,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nelko_label"]
+packages = ["src/nelko_agentlabel"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

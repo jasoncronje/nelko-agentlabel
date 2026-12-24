@@ -75,7 +75,7 @@ def find(name: str, ws: Path) -> Template:
         if not path.is_absolute():
             path = ws / path
         if not path.is_file():
-            raise LabelError("template_not_found", f"No template file {path}.", "Run: nelko-label templates")
+            raise LabelError("template_not_found", f"No template file {path}.", "Run: nelko-agentlabel templates")
         return Template(path.stem, path, "file", _read(path))
     for source, folder in template_dirs(ws):
         path = folder / f"{name}.json"
@@ -83,7 +83,7 @@ def find(name: str, ws: Path) -> Template:
             return Template(name, path, source, _read(path))
     names = [t.name for t in available(ws)]
     close = difflib.get_close_matches(name, names, n=3)
-    hint = ("Did you mean: " + ", ".join(close) + "? " if close else "") + "Run: nelko-label templates"
+    hint = ("Did you mean: " + ", ".join(close) + "? " if close else "") + "Run: nelko-agentlabel templates"
     raise LabelError("template_not_found", f"No template named '{name}'.", hint, available=names)
 
 
@@ -224,7 +224,7 @@ def check(template: Template) -> None:
         first = found[0]
         raise LabelError(
             "template_invalid", f"Template '{template.name}' has {len(found)} problem(s). First: {first['path']} {first['message']}",
-            f"Run: nelko-label validate {template.name}", EXIT_TEMPLATE, problems=found, path=str(template.path))
+            f"Run: nelko-agentlabel validate {template.name}", EXIT_TEMPLATE, problems=found, path=str(template.path))
 
 
 # ---------------------------------------------------------------- fields
@@ -244,7 +244,7 @@ def prepare(template: Template, raw: dict[str, str], strict: bool = True) -> dic
         if not value:
             if spec.get("required"):
                 raise LabelError("missing_field", f"Missing required field: {key}",
-                                 f"Add {key}=VALUE. Run: nelko-label show {template.name}", field=key)
+                                 f"Add {key}=VALUE. Run: nelko-agentlabel show {template.name}", field=key)
             continue
         choices = spec.get("choices")
         if choices and value not in choices:

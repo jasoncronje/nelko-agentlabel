@@ -1,13 +1,13 @@
 # Label templates
 
-A template is one JSON file. `nelko-label render` fills it with field values, draws the artwork and saves a
+A template is one JSON file. `nelko-agentlabel render` fills it with field values, draws the artwork and saves a
 preview of the exact dots that print.
 
 Templates are looked up by name in this order:
 
 1. `./templates/` in the folder you run the tool in (or `--dir`)
-2. the per-user folder: `~/Library/Application Support/nelko-label/templates` (macOS),
-   `~/.config/nelko-label/templates` (Linux), `%APPDATA%\nelko-label\templates` (Windows)
+2. the per-user folder: `~/Library/Application Support/nelko-agentlabel/templates` (macOS),
+   `~/.config/nelko-agentlabel/templates` (Linux), `%APPDATA%\nelko-agentlabel\templates` (Windows)
 3. the templates built into the package
 
 A template in `./templates/` hides a built-in one with the same name.
@@ -15,16 +15,16 @@ A template in `./templates/` hides a built-in one with the same name.
 ## Writing one
 
 ```bash
-nelko-label new my-label --from text-pm220   # copy the closest template into ./templates/
-nelko-label validate my-label                # lists every mistake with its JSON path
-nelko-label render my-label text=Hello       # then look at the preview PNG
+nelko-agentlabel new my-label --from text-pm220   # copy the closest template into ./templates/
+nelko-agentlabel validate my-label                # lists every mistake with its JSON path
+nelko-agentlabel render my-label text=Hello       # then look at the preview PNG
 ```
 
 ## Format
 
 ```json
 {
-  "description": "Shown by `nelko-label templates`",
+  "description": "Shown by `nelko-agentlabel templates`",
   "printer": "pm220",
   "size": "50x30",
   "sizes": ["40x30"],
@@ -103,9 +103,9 @@ macOS tool keep working: `Helvetica`, `Helvetica-Bold`, `HelveticaNeue-Bold`, `H
 
 ### Icons
 
-`nelko-label icons` lists them. To add one, put a black-on-transparent PNG in `./templates/icons/`.
+`nelko-agentlabel icons` lists them. To add one, put a black-on-transparent PNG in `./templates/icons/`.
 
 ### Other label sizes
 
-`nelko-label render TEMPLATE ... --size 40x30` stretches the layout to another size: boxes scale, text refits
+`nelko-agentlabel render TEMPLATE ... --size 40x30` stretches the layout to another size: boxes scale, text refits
 inside them. Look at the preview, then add the size to the template's `sizes` once you are happy with it.

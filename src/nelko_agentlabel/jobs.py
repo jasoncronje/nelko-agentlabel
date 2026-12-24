@@ -49,7 +49,7 @@ class JobLock:
         if not _try_lock(handle):
             handle.close()
             raise LabelError("job_active", f"Another {self.printer.upper()} job is running. This one was not sent.",
-                             "Wait for it to finish. `nelko-label jobs --last` shows what it sent.", EXIT_BUSY)
+                             "Wait for it to finish. `nelko-agentlabel jobs --last` shows what it sent.", EXIT_BUSY)
         self.handle = handle
         return self
 

@@ -87,7 +87,7 @@ def cmd_new(args) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source.path, target)
     _emit(args, {"template": name, "path": str(target), "copied_from": source.name},
-          f"created: {target} (copy of {source.name})\nEdit it, then: nelko-label validate {name}")
+          f"created: {target} (copy of {source.name})\nEdit it, then: nelko-agentlabel validate {name}")
 
 
 def _parse_fields(values: list[str]) -> dict[str, str]:
@@ -234,9 +234,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     common = common_options(default=argparse.SUPPRESS)
 
-    parser = argparse.ArgumentParser(prog="nelko-label", parents=[common_options()],
-                                     description="Label printing for Nelko P21 and PM220. Agents: run `nelko-label guide` first.")
-    parser.add_argument("--version", action="version", version=f"nelko-label {__version__}")
+    parser = argparse.ArgumentParser(prog="nelko-agentlabel", parents=[common_options()],
+                                     description="Label printing for Nelko P21 and PM220. Agents: run `nelko-agentlabel guide` first.")
+    parser.add_argument("--version", action="version", version=f"nelko-agentlabel {__version__}")
     sub = parser.add_subparsers(dest="command", metavar="COMMAND")
 
     def add(name, function, help_text):
@@ -258,7 +258,7 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--no-preview", action="store_true")
 
     density_help = "how dark to print, 1 to 15 (default 15, the darkest); lower it if fine detail fills in"
-    device_help = "which printer, when there are several: an address from `nelko-label discover`"
+    device_help = "which printer, when there are several: an address from `nelko-agentlabel discover`"
     label_arguments(add("render", cmd_render, "fill in a template and save its artwork and preview (does not print)"))
     send = add("print", cmd_print, "render and send to the printer; several labels go out as one batch")
     label_arguments(send)
@@ -301,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         unknown = [value for value in extra if value.startswith("-") or not hasattr(args, "fields")]
         if unknown:
-            raise LabelError("bad_argument", f"Unexpected argument: {unknown[0]}", f"Run: nelko-label {args.command} --help")
+            raise LabelError("bad_argument", f"Unexpected argument: {unknown[0]}", f"Run: nelko-agentlabel {args.command} --help")
         if extra:
             args.fields = args.fields + extra
         args.function(args)

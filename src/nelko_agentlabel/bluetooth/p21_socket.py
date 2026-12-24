@@ -115,7 +115,7 @@ def _find(device: str | None) -> str:
         address = normalise(device)
         if address is None:
             raise printer_error("bad_device", f"'{device}' is not a Bluetooth address.",
-                                "`nelko-label discover p21` lists addresses, e.g. AA:BB:CC:11:22:33.")
+                                "`nelko-agentlabel discover p21` lists addresses, e.g. AA:BB:CC:11:22:33.")
         return address
     printers = paired()
     pair_hint = PAIR_HINT.get(sys.platform, PAIR_HINT["linux"])
@@ -170,7 +170,7 @@ def _open(address: str):
         if sys.platform.startswith("linux"):
             return _open_linux_raw(address)
         raise printer_error("bluetooth_missing", "This Python was built without Bluetooth sockets.",
-                            "Install nelko-label with Python from python.org, which includes them.")
+                            "Install nelko-agentlabel with Python from python.org, which includes them.")
     link = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
     try:
         link.settimeout(CONNECT_SECONDS)

@@ -17,7 +17,7 @@ PRINTERS = ("p21", "pm220")
 
 def _missing(package: str, error: Exception):
     return printer_error("bluetooth_missing", f"The Bluetooth package '{package}' could not be loaded: {error}",
-                         "Reinstall nelko-label so its dependencies are installed.")
+                         "Reinstall nelko-agentlabel so its dependencies are installed.")
 
 
 def _p21_backend():

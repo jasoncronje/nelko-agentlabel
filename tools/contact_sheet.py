@@ -9,9 +9,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from nelko_label.fonts import resolve
-from nelko_label.labels import build
-from nelko_label.template import find
+from nelko_agentlabel.fonts import resolve
+from nelko_agentlabel.labels import build
+from nelko_agentlabel.template import find
 
 root = Path(__file__).resolve().parent.parent
 samples = json.loads((root / "tests" / "samples.json").read_text(encoding="utf-8"))

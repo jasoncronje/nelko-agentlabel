@@ -9,9 +9,9 @@ import sys
 import pytest
 from PIL import Image
 
-from nelko_label import jobs, labels, printing, protocol, raster
-from nelko_label.cli import main
-from nelko_label.errors import EXIT_BUSY, EXIT_PRINTER, LabelError
+from nelko_agentlabel import jobs, labels, printing, protocol, raster
+from nelko_agentlabel.cli import main
+from nelko_agentlabel.errors import EXIT_BUSY, EXIT_PRINTER, LabelError
 
 READY = bytes([0x00, 0x0c, 0x01, 0x12, 0x03, 0x00, 0x03, 0x01, 0x12, 0x12, 0x15, 0x28, 0x0f, 0x0e, 0xed, 0x03])
 BUSY = bytes([0x20, 0x0c, 0x01, 0x12, 0x03, 0x00, 0x03, 0x01, 0x12, 0x12, 0x15, 0x28, 0x0f, 0x0e, 0x0d, 0x22])
@@ -371,14 +371,14 @@ def test_selftest_is_sent_once(tmp_path):
 @pytest.fixture
 def printer(monkeypatch, tmp_path):
     """Route the command line to fake printers and a private settings folder."""
-    from nelko_label import bluetooth
+    from nelko_agentlabel import bluetooth
     made = {}
 
     def connect(name, device):
         made[name] = FakePM220() if name == "pm220" else FakeP21()
         return made[name]
 
-    monkeypatch.setenv("NELKO_LABEL_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("NELKO_AGENTLABEL_HOME", str(tmp_path / "home"))
     monkeypatch.setattr(bluetooth, "connect", connect)
     monkeypatch.setattr(printing.time, "monotonic", Clock())      # frozen: the fakes advance their own clocks
     return made
@@ -413,7 +413,7 @@ def test_reprint_sends_the_saved_artwork_unchanged(printer, tmp_path, capsys, mo
 
 
 def test_print_failure_is_reported_as_json(printer, tmp_path, capsys, monkeypatch):
-    from nelko_label import bluetooth
+    from nelko_agentlabel import bluetooth
 
     def refuse(name, device):
         raise protocol.printer_error("printer_unreachable", "off", "turn it on")
@@ -424,7 +424,7 @@ def test_print_failure_is_reported_as_json(printer, tmp_path, capsys, monkeypatc
 
 
 def test_doctor_reports_printers(printer, tmp_path, capsys, monkeypatch):
-    from nelko_label import bluetooth
+    from nelko_agentlabel import bluetooth
     monkeypatch.setattr(bluetooth, "powered_on", lambda: True)
     monkeypatch.setattr(FakeP21, "read", lambda self, timeout, at_least=1: b"" if timeout < 0.1 else
                         (b"CONFIG \x00\xcb\x00\x00\x00\x01\x02\x03\x00\x00\r\n" if self.written[-1] == protocol.CONFIG else READY))
@@ -450,7 +450,7 @@ def test_macos_serial_callback_delivers_bytes():
     """Call the delegate the way IOBluetooth does, through the Objective-C runtime."""
     import ctypes
     import objc
-    from nelko_label.bluetooth import p21_macos
+    from nelko_agentlabel.bluetooth import p21_macos
 
     delegate = p21_macos._ChannelDelegate.alloc().init()
     runtime = ctypes.CDLL("/usr/lib/libobjc.dylib")
@@ -466,8 +466,8 @@ def test_macos_serial_callback_delivers_bytes():
 
 def test_density_reaches_both_printers_and_is_range_checked(tmp_path):
     from PIL import Image
-    from nelko_label import printing, raster
-    from nelko_label.errors import LabelError
+    from nelko_agentlabel import printing, raster
+    from nelko_agentlabel.errors import LabelError
 
     mono = Image.new("1", (400, 240), 255)
     mono.putpixel((200, 100), 0)

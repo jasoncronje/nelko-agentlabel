@@ -107,7 +107,7 @@ class PM220BLE:
                 if target is None:
                     raise printer_error("printer_not_found", f"The PM220 ({address}) did not answer.",
                                         HINT + " If the printer was replaced, pick the new one with --device "
-                                               "(`nelko-label discover pm220` lists them).")
+                                               "(`nelko-agentlabel discover pm220` lists them).")
             else:
                 printers = await _scan(5)
                 if not printers:
@@ -119,7 +119,7 @@ class PM220BLE:
                 target = printers[0]["device"]
             if not _is_pm220(target.name):
                 raise printer_error("bad_device", f"The selected Bluetooth device ({target.name or 'unnamed'}) is not a PM220.",
-                                    "`nelko-label discover pm220` lists PM220 printers.")
+                                    "`nelko-agentlabel discover pm220` lists PM220 printers.")
             self.client = BleakClient(target, disconnected_callback=self._disconnected, timeout=15)
             await self.client.connect()
             service = self.client.services.get_service(SERVICE)
@@ -127,7 +127,7 @@ class PM220BLE:
             reader = service.get_characteristic(NOTIFY) if service else None
             if not self.writer or not reader or "write" not in self.writer.properties or "notify" not in reader.properties:
                 raise printer_error("bad_device", "This device does not offer the PM220's print service.",
-                                    "`nelko-label discover pm220` lists PM220 printers.")
+                                    "`nelko-agentlabel discover pm220` lists PM220 printers.")
             await self.client.start_notify(reader, self._notified)
             self.address = target.address
         except (BleakError, OSError, asyncio.TimeoutError) as error:

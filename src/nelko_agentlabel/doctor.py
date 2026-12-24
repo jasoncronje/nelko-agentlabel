@@ -32,7 +32,7 @@ def run(ws: Path, offline: bool = False, printers: tuple[str, ...] = bluetooth.P
         except Exception as error:   # a broken install can raise more than ImportError
             missing.append(f"{package} ({error})")
     add("packages", not missing, "missing: " + ", ".join(missing) if missing else "all installed",
-        "Reinstall nelko-label so its dependencies are installed.")
+        "Reinstall nelko-agentlabel so its dependencies are installed.")
 
     broken = []
     for style in fonts.BUILTIN:
@@ -41,14 +41,14 @@ def run(ws: Path, offline: bool = False, printers: tuple[str, ...] = bluetooth.P
         except Exception as error:
             broken.append(f"{style}: {error}")
     add("fonts", not broken, "; ".join(broken) if broken else f"{len(fonts.BUILTIN)} bundled styles load",
-        "Reinstall nelko-label.")
+        "Reinstall nelko-agentlabel.")
 
     found = templates.available(ws)
     invalid = {t.name: templates.problems(t.data) for t in found}
     invalid = {name: problems for name, problems in invalid.items() if problems}
     add("templates", not invalid,
         f"{len(invalid)} of {len(found)} have problems: " + ", ".join(invalid) if invalid else f"{len(found)} templates, all valid",
-        "Run `nelko-label validate NAME` on each one listed.", invalid=sorted(invalid))
+        "Run `nelko-agentlabel validate NAME` on each one listed.", invalid=sorted(invalid))
 
     add("workspace", os.access(ws, os.W_OK), f"{ws}" + ("" if os.access(ws, os.W_OK) else " is not writable"),
         "Run from a folder you can write to, or pass --dir.")

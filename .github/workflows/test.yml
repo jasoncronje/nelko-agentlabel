@@ -26,8 +26,8 @@ jobs:
       - run: uv run pytest -q
       - name: The installed command works without a printer
         run: |
-          uv run nelko-label doctor --offline
-          uv run nelko-label render text-p21 "text=M3×6 SOCKET" --json
-          uv run nelko-label render text-pm220 "text=CI" --json
+          uv run nelko-agentlabel doctor --offline
+          uv run nelko-agentlabel render text-p21 "text=M3×6 SOCKET" --json
+          uv run nelko-agentlabel render text-pm220 "text=CI" --json
       - name: Bluetooth sockets in this Python
         run: uv run python -c "import socket, sys; print(sys.platform, sys.version.split()[0], 'AF_BLUETOOTH', hasattr(socket, 'AF_BLUETOOTH'))"

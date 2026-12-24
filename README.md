@@ -1,4 +1,4 @@
-# nelko-label
+# nelko-agentlabel
 
 Label printing for the Nelko **P21** and **PM220** thermal printers, built to be driven by an AI agent.
 One tool for macOS, Windows and Linux.
@@ -16,12 +16,12 @@ One tool for macOS, Windows and Linux.
   printers never confirm output. Nothing is ever resent automatically.
 
 ```bash
-nelko-label templates
-nelko-label render text-p21 "text=M3×6 SOCKET"
-nelko-label render filament-spool-pm220 material=PLA color="Light Gray" brand=Acme --json
-nelko-label print text-p21 "text=M3×6 SOCKET"
-nelko-label doctor          # checks the install, Bluetooth and both printers
-nelko-label jobs --last     # what the last job sent
+nelko-agentlabel templates
+nelko-agentlabel render text-p21 "text=M3×6 SOCKET"
+nelko-agentlabel render filament-spool-pm220 material=PLA color="Light Gray" brand=Acme --json
+nelko-agentlabel print text-p21 "text=M3×6 SOCKET"
+nelko-agentlabel doctor          # checks the install, Bluetooth and both printers
+nelko-agentlabel jobs --last     # what the last job sent
 ```
 
 ## Install
@@ -29,15 +29,15 @@ nelko-label jobs --last     # what the last job sent
 Needs Python 3.10 or newer.
 
 ```bash
-uv tool install nelko-label     # or: pipx install nelko-label
-nelko-label doctor
+uv tool install nelko-agentlabel     # or: pipx install nelko-agentlabel
+nelko-agentlabel doctor
 ```
 
 ## Printers
 
 - **PM220:** turn it on. It is found by itself; no pairing needed.
 - **P21:** pair it once in the computer's Bluetooth settings. If the tool cannot find it by itself, pass its
-  address: `--device AA:BB:CC:11:22:33` (`nelko-label discover p21` lists addresses).
+  address: `--device AA:BB:CC:11:22:33` (`nelko-agentlabel discover p21` lists addresses).
 - Close the Nelko phone app first. It holds the connection.
 - macOS asks once to let your terminal use Bluetooth.
 - Linux needs BlueZ running (`sudo systemctl enable --now bluetooth`).
@@ -45,7 +45,7 @@ nelko-label doctor
 
 ## For agents
 
-Run `nelko-label guide`. A ready-made skill is in [skills/nelko-label](skills/nelko-label/SKILL.md).
+Run `nelko-agentlabel guide`. A ready-made skill is in [skills/nelko-agentlabel](skills/nelko-agentlabel/SKILL.md).
 
 ## Your own templates
 
@@ -71,7 +71,7 @@ uv run python tools/contact_sheet.py sheet.png   # every built-in template on on
 ## License
 
 MIT, see [LICENSE](LICENSE). The bundled fonts are under the SIL Open Font License 1.1
-(`src/nelko_label/data/fonts/OFL.txt`).
+(`src/nelko_agentlabel/data/fonts/OFL.txt`).
 
 This is an independent project. It is not affiliated with or endorsed by Nelko. "Nelko", "P21" and "PM220"
 are used only to say which printers it works with.

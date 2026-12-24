@@ -101,11 +101,11 @@ def _find(device: str | None):
     if device:
         if device.startswith("/dev/"):
             raise printer_error("bad_device", "Use the P21's Bluetooth address, not a serial device path.",
-                                "`nelko-label discover p21` lists addresses.")
+                                "`nelko-agentlabel discover p21` lists addresses.")
         found = IOBluetooth.IOBluetoothDevice.deviceWithAddressString_(device)
         if found is None:
             raise printer_error("bad_device", f"'{device}' is not a Bluetooth address.",
-                                "`nelko-label discover p21` lists addresses, e.g. AA:BB:CC:11:22:33.")
+                                "`nelko-agentlabel discover p21` lists addresses, e.g. AA:BB:CC:11:22:33.")
         return found
     printers = [d for d in (IOBluetooth.IOBluetoothDevice.pairedDevices() or []) if _is_p21(d)]
     if not printers:

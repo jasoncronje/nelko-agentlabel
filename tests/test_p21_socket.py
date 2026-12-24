@@ -4,9 +4,9 @@ import threading
 
 import pytest
 
-from nelko_label import bluetooth, printing, protocol
-from nelko_label.bluetooth import p21_socket
-from nelko_label.errors import LabelError
+from nelko_agentlabel import bluetooth, printing, protocol
+from nelko_agentlabel.bluetooth import p21_socket
+from nelko_agentlabel.errors import LabelError
 
 ADDRESS = "AA:BB:CC:11:22:33"
 
