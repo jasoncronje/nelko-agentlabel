@@ -482,3 +482,34 @@ def test_density_reaches_both_printers_and_is_range_checked(tmp_path):
     with pytest.raises(LabelError) as caught:
         printing.payload_for("p21", art, 40, 14, 16)
     assert caught.value.code == "bad_argument"
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="IOBluetooth is macOS only")
+def test_mac_looks_for_an_unpaired_p21_before_giving_up(monkeypatch):
+    from nelko_agentlabel.bluetooth import p21_macos
+    from nelko_agentlabel.errors import LabelError
+
+    class Device:
+        def name(self):
+            return "P21"
+
+        def addressString(self):
+            return "aa-bb-cc-11-22-33"
+
+    class NoPaired:
+        @staticmethod
+        def pairedDevices():
+            return []
+
+    monkeypatch.setattr(p21_macos.IOBluetooth, "IOBluetoothDevice", NoPaired)
+    one = Device()
+    monkeypatch.setattr(p21_macos, "_scan", lambda seconds=8: [one])
+    assert p21_macos._find(None) is one
+    monkeypatch.setattr(p21_macos, "_scan", lambda seconds=8: [])
+    with pytest.raises(LabelError) as caught:
+        p21_macos._find(None)
+    assert caught.value.code == "printer_not_found"
+    monkeypatch.setattr(p21_macos, "_scan", lambda seconds=8: [one, Device()])
+    with pytest.raises(LabelError) as caught:
+        p21_macos._find(None)
+    assert caught.value.code == "several_printers"

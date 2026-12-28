@@ -62,10 +62,13 @@ def test_one_paired_printer_is_used_without_an_address(monkeypatch):
     printer.close()
 
 
-@pytest.mark.parametrize("found, code", [([], "printer_not_paired"), (None, "device_needed"),
-                                         ([{"address": "A"}, {"address": "B"}], "several_printers")])
-def test_missing_or_ambiguous_printers_are_explained(monkeypatch, found, code):
+@pytest.mark.parametrize("system, found, code", [("win32", [], "printer_not_paired"), ("linux", [], "printer_not_found"),
+                                                 ("linux", None, "device_needed"),
+                                                 ("linux", [{"address": "A"}, {"address": "B"}], "several_printers")])
+def test_missing_or_ambiguous_printers_are_explained(monkeypatch, system, found, code):
+    monkeypatch.setattr(p21_socket.sys, "platform", system)
     monkeypatch.setattr(p21_socket, "paired", lambda: found)
+    monkeypatch.setattr(p21_socket, "discover", lambda: [])
     with pytest.raises(LabelError) as caught:
         p21_socket.P21Socket(opener=lambda address: None)
     assert caught.value.code == code and caught.value.hint
@@ -158,3 +161,14 @@ def test_linux_socket_address_layout():
     assert packed == bytes([31, 0, 0x33, 0x22, 0x11, 0xCC, 0xBB, 0xAA, 1, 0]) or \
         packed == bytes([0, 31, 0x33, 0x22, 0x11, 0xCC, 0xBB, 0xAA, 1, 0])   # big-endian machines
     assert len(packed) == 10
+
+
+def test_an_unpaired_printer_is_found_by_scanning_on_linux(monkeypatch):
+    monkeypatch.setattr(p21_socket.sys, "platform", "linux")
+    monkeypatch.setattr(p21_socket, "paired", lambda: [])
+    monkeypatch.setattr(p21_socket, "discover", lambda: [{"name": "P21", "address": ADDRESS, "paired": False}])
+    ours, printer = socket.socketpair()
+    connection = p21_socket.P21Socket(opener=lambda address: ours)
+    assert connection.address == ADDRESS
+    connection.close()
+    printer.close()

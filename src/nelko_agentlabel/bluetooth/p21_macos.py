@@ -72,9 +72,8 @@ def paired() -> list[dict]:
     return [_describe(device, True) for device in (IOBluetooth.IOBluetoothDevice.pairedDevices() or []) if _is_p21(device)]
 
 
-def discover(seconds: int = 8) -> list[dict]:
-    """Paired P21s plus any P21 that answers a Bluetooth inquiry."""
-    known = {entry["address"]: entry for entry in paired()}
+def _scan(seconds: int = 8) -> list:
+    """P21s that answer a Bluetooth inquiry, paired or not."""
     delegate = _InquiryDelegate.alloc().init()
     inquiry = IOBluetooth.IOBluetoothDeviceInquiry.inquiryWithDelegate_(delegate)
     if inquiry is None:
@@ -90,10 +89,15 @@ def discover(seconds: int = 8) -> list[dict]:
     finally:
         inquiry.setDelegate_(None)   # the delegate is not retained by IOBluetooth
         inquiry.stop()
-    for device in delegate.found:
-        if _is_p21(device):
-            entry = _describe(device, False)
-            known.setdefault(entry["address"], entry)
+    return [device for device in delegate.found if _is_p21(device)]
+
+
+def discover(seconds: int = 8) -> list[dict]:
+    """Paired P21s plus any P21 that answers a Bluetooth inquiry."""
+    known = {entry["address"]: entry for entry in paired()}
+    for device in _scan(seconds):
+        entry = _describe(device, False)
+        known.setdefault(entry["address"], entry)
     return sorted(known.values(), key=lambda entry: entry["address"])
 
 
@@ -108,12 +112,15 @@ def _find(device: str | None):
                                 "`nelko-agentlabel discover p21` lists addresses, e.g. AA:BB:CC:11:22:33.")
         return found
     printers = [d for d in (IOBluetooth.IOBluetoothDevice.pairedDevices() or []) if _is_p21(d)]
+    known = bool(printers)
+    if not printers:   # first use: look for it, so nobody has to pair by hand
+        printers = _scan()
     if not printers:
-        raise printer_error("printer_not_paired", "No P21 is paired with this Mac.",
-                            "Pair it once in System Settings > Bluetooth, then try again.")
+        raise printer_error("printer_not_found", "No P21 was found.",
+                            HINT + " If it still is not found, pair it once in System Settings > Bluetooth.")
     if len(printers) > 1:
-        raise printer_error("several_printers", f"{len(printers)} P21 printers are paired.",
-                            "Pick one with --device ADDRESS.", devices=[_describe(d, True) for d in printers])
+        raise printer_error("several_printers", f"{len(printers)} P21 printers were found.",
+                            "Pick one with --device ADDRESS.", devices=[_describe(d, known) for d in printers])
     return printers[0]
 
 

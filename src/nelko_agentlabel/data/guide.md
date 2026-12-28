@@ -141,7 +141,7 @@ and each failed check has a `hint`.
 | code | usual cause |
 |---|---|
 | `printer_unreachable`, `printer_not_found` | printer is off, out of range, or held by the Nelko phone app |
-| `printer_not_paired` | the P21 must be paired once in the computer's Bluetooth settings |
+| `printer_not_paired` | Windows: the P21 must be paired once in Bluetooth settings |
 | `device_needed` | the P21 cannot be looked up on this system; pass `--device ADDRESS` |
 | `bluetooth_unavailable` | Bluetooth is off; on Linux the BlueZ service may not be running |
 | `printer_not_ready` | cover open, no labels, or low battery |

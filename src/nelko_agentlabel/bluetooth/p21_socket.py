@@ -23,7 +23,7 @@ WRITE_SECONDS = 20.0
 HINT = "Turn the P21 on, keep it close, and close the Nelko phone app, which holds the connection."
 PAIR_HINT = {
     "win32": "Pair it once in Settings > Bluetooth & devices > Add device, then try again.",
-    "linux": "Pair it once: `bluetoothctl scan on`, then `bluetoothctl pair ADDRESS` and `bluetoothctl trust ADDRESS`.",
+    "linux": "pair it once: `bluetoothctl scan on`, then `bluetoothctl pair ADDRESS` and `bluetoothctl trust ADDRESS`.",
 }
 _ADDRESS = re.compile(r"^[0-9A-F]{2}(:[0-9A-F]{2}){5}$")
 
@@ -122,6 +122,10 @@ def _find(device: str | None) -> str:
     if printers is None:
         raise printer_error("device_needed", "Cannot list paired Bluetooth devices on this system.",
                             "Give the P21's address with --device, e.g. --device AA:BB:CC:11:22:33.")
+    if not printers and sys.platform != "win32":   # first use: look for it, so nobody has to pair by hand
+        printers = discover()
+        if not printers:
+            raise printer_error("printer_not_found", "No P21 was found.", f"{HINT} If it still is not found: {pair_hint}")
     if not printers:
         raise printer_error("printer_not_paired", "No P21 is paired with this computer.", pair_hint)
     if len(printers) > 1:
